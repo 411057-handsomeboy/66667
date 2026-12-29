@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第1週 HTML 基礎｜學習平台</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../../index.html" class="logo">
+        <span>JS</span>
+        HTML + JS 學習平台
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">首頁</a></li>
+        <li><a href="index.html">第1週</a></li>
+        <li><a href="../week2/index.html">第2週</a></li>
+        <li><a href="../week3/index.html">第3週</a></li>
+        <li><a href="../../practice/index.html">練習區</a></li>
+        <li><a href="../../download/index.html">學習包</a></li>
+        <li><a href="../../records/index.html">學習紀錄</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">第 1 週：HTML 基礎</h1>
+    <p class="page-desc">從零認識 HTML，學會建立網頁的基本結構與常用標籤。建議每天完成一課，週末做練習。</p>
+
+    <div class="card">
+      <div class="card-title">本週進度</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="week1-bar" style="width: 0%"></div>
+      </div>
+      <div class="progress-text" id="week1-progress-text">0 / 6 完成</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">每日課程</div>
+      <ul class="lesson-list" id="lesson-list">
+        <li>
+          <div class="lesson-info">
+            <span class="day-badge">Day 1</span>
+            <span>HTML 是什麼、基本結構、標題與段落</span>
+            <span class="done-mark" data-id="week1-day1" style="display:none">✓</span>
+          </div>
+          <a href="day1.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">開始</a>
+        </li>
+        <li>
+          <div class="lesson-info">
+            <span class="day-badge">Day 2</span>
+            <span>清單、連結、圖片</span>
+            <span class="done-mark" data-id="week1-day2" style="display:none">✓</span>
+          </div>
+          <a href="day2.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">開始</a>
+        </li>
+        <li>
+          <div class="lesson-info">
+            <span class="day-badge">Day 3</span>
+            <span>表格與表單基礎</span>
+            <span class="done-mark" data-id="week1-day3" style="display:none">✓</span>
+          </div>
+          <a href="day3.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">開始</a>
+        </li>
+        <li>
+          <div class="lesson-info">
+            <span class="day-badge">Day 4</span>
+            <span>語意化標籤</span>
+            <span class="done-mark" data-id="week1-day4" style="display:none">✓</span>
+          </div>
+          <a href="day4.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">開始</a>
+        </li>
+        <li>
+          <div class="lesson-info">
+            <span class="day-badge">Day 5</span>
+            <span>綜合練習 + 小專題（個人介紹頁）</span>
+            <span class="done-mark" data-id="week1-day5" style="display:none">✓</span>
+          </div>
+          <a href="day5.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">開始</a>
+        </li>
+        <li>
+          <div class="lesson-info">
+            <span class="day-badge">練習</span>
+            <span>HTML 基礎測驗與挑戰</span>
+            <span class="done-mark" data-id="week1-practice" style="display:none">✓</span>
+          </div>
+          <a href="practice.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">開始</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <strong>學習建議：</strong> 每天先讀完課程內容，動手做練習，再標記「已完成」。有疑問就寫在筆記區，之後可在「學習紀錄」一次查看。
+    </div>
+  </main>
+
+  <footer class="footer">HTML + JavaScript 基礎學習平台</footer>
+
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wp = window.LearningProgress.getWeekProgress(1);
+      document.getElementById('week1-bar').style.width = wp.percent + '%';
+      document.getElementById('week1-progress-text').textContent = `${wp.completed} / ${wp.total} 完成`;
+
+      // 顯示已完成標記
+      document.querySelectorAll('.done-mark').forEach(el => {
+        if (window.LearningProgress.isComplete(el.dataset.id)) {
+          el.style.display = 'inline';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
