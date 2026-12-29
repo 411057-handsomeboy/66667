@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學習紀錄｜學習平台</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="logo">
+        <span>JS</span>
+        HTML + JS 學習平台
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首頁</a></li>
+        <li><a href="../weeks/week1/index.html">第1週</a></li>
+        <li><a href="../weeks/week2/index.html">第2週</a></li>
+        <li><a href="../weeks/week3/index.html">第3週</a></li>
+        <li><a href="../practice/index.html">練習區</a></li>
+        <li><a href="../download/index.html">學習包</a></li>
+        <li><a href="index.html" class="active">學習紀錄</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">我的學習紀錄</h1>
+    <p class="page-desc">這裡會顯示你的完成進度、學習時間、筆記與練習成績。資料全部保存在你的瀏覽器中。</p>
+
+    <!-- 總覽統計 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="rec-percent">0%</div>
+        <div class="stat-label">整體完成率</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="rec-completed">0</div>
+        <div class="stat-label">已完成單元</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="rec-time">0 秒</div>
+        <div class="stat-label">累計學習時間</div>
+      </div>
+    </div>
+
+    <!-- 各週進度 -->
+    <div class="card">
+      <div class="card-title">各週進度</div>
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <strong>第 1 週 HTML</strong>
+          <span id="rec-week1-text">0 / 6</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="rec-week1-bar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <strong>第 2 週 JavaScript</strong>
+          <span id="rec-week2-text">0 / 6</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="rec-week2-bar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <strong>第 3 週 綜合</strong>
+          <span id="rec-week3-text">0 / 6</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="rec-week3-bar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 筆記總覽 -->
+    <div class="card">
+      <div class="card-title">我的筆記總覽</div>
+      <div id="notes-list">
+        <p style="color: var(--text-secondary);">目前還沒有任何筆記。到各課程頁面下方的筆記區開始記錄吧！</p>
+      </div>
+    </div>
+
+
+    <!-- 成就牆 -->
+    <div class="card">
+      <div class="card-title">我的成就</div>
+      <div style="margin-bottom: 14px;">
+        <span class="rank-badge" id="current-rank-badge">
+          <span class="rank-icon">📖</span>
+          <span id="current-rank-name">尚未開始</span>
+        </span>
+        <p class="rank-next" id="next-rank-hint"></p>
+      </div>
+      <div class="ach-grid" id="ach-grid">
+        <!-- 由 JS 填入 -->
+      </div>
+    </div>
+
+    <!-- 練習成績 -->
+    <div class="card">
+      <div class="card-title">練習成績</div>
+      <div id="scores-list">
+        <p style="color: var(--text-secondary);">尚未有練習成績紀錄。</p>
+      </div>
+    </div>
+
+    <!-- 危險操作 -->
+    <div class="card" style="border: 1px solid #fecaca;">
+      <div class="card-title" style="color: var(--danger);">資料管理</div>
+      <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 0.9rem;">
+        清除後所有進度、筆記、時間與成績都會消失，且無法復原。請謹慎操作。
+      </p>
+      <button class="btn" id="reset-btn" style="background: var(--danger); color: white;">清除所有學習資料</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    HTML + JavaScript 基礎學習平台
+  </footer>
+
+  <script src="../js/progress.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const LP = window.LearningProgress;
+
+      // 成就
+      const allAch = LP.getAllAchievements();
+      const rank = LP.getCurrentRank();
+      const next = LP.getNextRank();
+      document.getElementById('current-rank-name').textContent = rank.name;
+      document.querySelector('#current-rank-badge .rank-icon').textContent = rank.icon;
+      if (next) {
+        document.getElementById('next-rank-hint').textContent = `下一個階級：${next.name}（${next.desc}）`;
+      } else {
+        document.getElementById('next-rank-hint').textContent = '已達成最高階級！恭喜畢業 🎓';
+      }
+      const grid = document.getElementById('ach-grid');
+      grid.innerHTML = allAch.map(a => {
+        const dateStr = a.unlockedAt
+          ? new Date(a.unlockedAt).toLocaleDateString('zh-TW', { year:'numeric', month:'short', day:'numeric' })
+          : '';
+        return `<div class="ach-card ${a.unlocked ? 'unlocked' : ''}">
+          <div class="ach-icon">${a.unlocked ? a.icon : '🔒'}</div>
+          <div class="ach-name">${a.name}</div>
+          <div class="ach-desc">${a.desc}</div>
+          ${dateStr ? `<div class="ach-date">${dateStr}</div>` : ''}
+        </div>`;
+      }).join('');
+
+      const data = LP.getData();
+      const overall = LP.getOverallProgress();
+
+      // 總覽
+      document.getElementById('rec-percent').textContent = overall.percent + '%';
+      document.getElementById('rec-completed').textContent = overall.completed;
+      document.getElementById('rec-time').textContent = LP.formatTime(LP.getTotalStudyTime());
+
+      // 各週
+      for (let w = 1; w <= 3; w++) {
+        const wp = LP.getWeekProgress(w);
+        document.getElementById(`rec-week${w}-bar`).style.width = wp.percent + '%';
+        document.getElementById(`rec-week${w}-text`).textContent = `${wp.completed} / ${wp.total}`;
+      }
+
+      // 筆記
+      const notesList = document.getElementById('notes-list');
+      const noteKeys = Object.keys(data.notes).filter(k => data.notes[k].trim());
+      if (noteKeys.length > 0) {
+        notesList.innerHTML = noteKeys.map(k => `
+          <div style="padding: 12px 0; border-bottom: 1px solid var(--border);">
+            <strong style="color: var(--primary);">${k}</strong>
+            <p style="margin-top: 6px; white-space: pre-wrap; color: var(--text);">${data.notes[k]}</p>
+          </div>
+        `).join('');
+      }
+
+      // 成績
+      const scoresList = document.getElementById('scores-list');
+      const scoreKeys = Object.keys(data.scores);
+      if (scoreKeys.length > 0) {
+        scoresList.innerHTML = scoreKeys.map(k => `
+          <div style="padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between;">
+            <span>${k}</span>
+            <strong>${data.scores[k]} 分</strong>
+          </div>
+        `).join('');
+      }
+
+      // 清除資料
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        if (confirm('確定要清除所有學習資料嗎？此操作無法復原！')) {
+          localStorage.removeItem('html_js_learning_platform');
+          location.reload();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

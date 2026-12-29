@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>練習區｜HTML + JS 學習平台</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .practice-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .practice-tabs button {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .practice-tabs button.active,
+    .practice-tabs button:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .quiz-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .quiz-options label {
+      display: block;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      background: var(--bg);
+    }
+    .quiz-options label:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .quiz-options input { margin-right: 8px; }
+    .quiz-options label.correct {
+      border-color: var(--success);
+      background: #dcfce7;
+    }
+    .quiz-options label.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
+    }
+    .code-area {
+      width: 100%;
+      min-height: 140px;
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.88rem;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #292524;
+      color: #f5f5f4;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .code-area:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .result-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .result-box.pass {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+    .result-box.fail {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .score-banner {
+      text-align: center;
+      padding: 16px;
+      background: var(--primary-light);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="../index.html" class="logo">
+        <span>JS</span>
+        HTML + JS 學習平台
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首頁</a></li>
+        <li><a href="../weeks/week1/index.html">第1週</a></li>
+        <li><a href="../weeks/week2/index.html">第2週</a></li>
+        <li><a href="../weeks/week3/index.html">第3週</a></li>
+        <li><a href="index.html">練習區</a></li>
+        <li><a href="../download/index.html">學習包</a></li>
+        <li><a href="../records/index.html">學習紀錄</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">練習區</h1>
+    <p class="page-desc">專門用來練習與測驗的地方。做完可送出批改，成績會寫入學習紀錄。</p>
+
+    <div class="practice-tabs" id="tabs">
+      <button class="active" data-panel="html-quiz">HTML 選擇題</button>
+      <button data-panel="html-code">HTML 實作題</button>
+      <button data-panel="js-quiz">JS 選擇題</button>
+      <button data-panel="js-code">JS 實作題</button>
+    </div>
+
+    <!-- HTML 選擇題 -->
+    <div class="panel active" id="panel-html-quiz">
+      <div class="card">
+        <div class="card-title">HTML 基礎選擇題（5 題）</div>
+        <div id="html-quiz-list"></div>
+        <div style="margin-top: 20px;">
+          <button class="btn btn-primary" id="submit-html-quiz">送出批改</button>
+        </div>
+        <div class="score-banner" id="html-quiz-score" style="display:none; margin-top:16px;"></div>
+      </div>
+    </div>
+
+    <!-- HTML 實作題 -->
+    <div class="panel" id="panel-html-code">
+      <div class="card">
+        <div class="card-title">HTML 實作：寫出正確結構</div>
+        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 0.95rem;">
+          請寫出一個完整的 HTML5 文件，需包含：DOCTYPE、<code>html</code>（lang 設為 zh-Hant）、<code>head</code>（含 charset 與 title）、<code>body</code> 內有一個 <code>h1</code> 和一個 <code>p</code>。
+        </p>
+        <textarea class="code-area" id="html-code-input" spellcheck="false" placeholder="在這裡輸入你的 HTML…"></textarea>
+        <div style="margin-top: 12px;">
+          <button class="btn btn-primary" id="check-html-code">檢查答案</button>
+        </div>
+        <div class="result-box" id="html-code-result"></div>
+      </div>
+    </div>
+
+    <!-- JS 選擇題 -->
+    <div class="panel" id="panel-js-quiz">
+      <div class="card">
+        <div class="card-title">JavaScript 基礎選擇題（5 題）</div>
+        <div id="js-quiz-list"></div>
+        <div style="margin-top: 20px;">
+          <button class="btn btn-primary" id="submit-js-quiz">送出批改</button>
+        </div>
+        <div class="score-banner" id="js-quiz-score" style="display:none; margin-top:16px;"></div>
+      </div>
+    </div>
+
+    <!-- JS 實作題 -->
+    <div class="panel" id="panel-js-code">
+      <div class="card">
+        <div class="card-title">JS 實作：寫一個函式</div>
+        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 0.95rem;">
+          請寫一個函式 <code>greet(name)</code>，回傳字串 <code>"你好, " + name + "!"</code>。<br>
+          例如：<code>greet("小明")</code> 應得到 <code>"你好, 小明!"</code>。
+        </p>
+        <textarea class="code-area" id="js-code-input" spellcheck="false" placeholder="// 在這裡寫函式&#10;function greet(name) {&#10;  &#10;}"></textarea>
+        <div style="margin-top: 12px;">
+          <button class="btn btn-primary" id="check-js-code">執行並檢查</button>
+        </div>
+        <div class="result-box" id="js-code-result"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">HTML + JavaScript 基礎學習平台</footer>
+
+  <script src="../js/progress.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="practice.js"></script>
+</body>
+</html>
